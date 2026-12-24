@@ -17,8 +17,8 @@
             --text: #e8f0f8;
             --muted: #91a4b8;
             --line: rgba(148, 163, 184, 0.14);
-            --accent: #22d3ee; /* Cyan */
-            --accent-2: #60a5fa; /* Blue */
+            --accent: #22d3ee;
+            --accent-2: #60a5fa;
             --green: #34d399;
             --danger: #fb7185;
             --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
@@ -45,7 +45,7 @@
             --glow: 0 0 30px rgba(8, 145, 178, 0.10);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         
         html { scroll-behavior: smooth; }
         
@@ -77,7 +77,6 @@
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
 
-        /* Typography & Utilities */
         .gradient-text {
             background: linear-gradient(100deg, var(--text) 25%, var(--accent) 75%, var(--accent-2));
             -webkit-background-clip: text;
@@ -135,12 +134,6 @@
 
         .logo { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.5px; text-transform: uppercase; }
 
-        .nav-center {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-        }
-        
         .nav-links { display: flex; gap: 1.5rem; align-items: center; }
         .nav-links a {
             font-size: 0.88rem;
@@ -259,6 +252,7 @@
             display: flex;
             gap: 1rem;
             margin-bottom: 2rem;
+            flex-wrap: wrap;
         }
 
         .lang-pills {
@@ -305,7 +299,7 @@
             opacity: 0.3;
         }
 
-        /* Timeline (Experience & Education) */
+        /* Timeline */
         .timeline {
             position: relative;
             padding-left: 2rem;
@@ -387,7 +381,7 @@
         /* Projects Grid */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
             gap: 2rem;
         }
 
@@ -411,26 +405,54 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 1rem;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
         }
-        .project-title { font-size: 1.25rem; font-weight: 700; color: var(--text); }
-        .project-meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin-top: 0.3rem;}
+        .project-title { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+        .project-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); margin-top: 0.25rem; }
+
+        .repo-icon-link {
+            color: var(--muted);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .repo-icon-link:hover { color: var(--accent); transform: scale(1.1); }
         
-        .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; margin-top: 1rem;}
+        .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; margin-top: 0.85rem; }
         .tag {
             font-family: var(--font-mono);
             font-size: 0.72rem;
             color: var(--muted);
             background: var(--surface-3);
             border: 1px solid var(--line);
-            padding: 0.3rem 0.6rem;
+            padding: 0.28rem 0.58rem;
             border-radius: 6px;
         }
+
+        .project-footer {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .repo-link {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: var(--transition);
+        }
+        .repo-link:hover { text-decoration: underline; }
 
         /* Skills Grid */
         .skills-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 1.5rem;
         }
         .skill-category {
@@ -521,7 +543,7 @@
             100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
         }
 
-        /* Fully Responsive Mobile Design */
+        /* Mobile Design */
         .mobile-toggle {
             display: none;
             background: transparent;
@@ -535,7 +557,7 @@
 
         @media (max-width: 1000px) {
             .nav-content { flex-wrap: nowrap; justify-content: space-between; }
-            .logo { font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+            .logo { font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
             
             .desktop-contact { display: none; }
             .mobile-toggle { display: block; }
@@ -571,7 +593,7 @@
 
         @media (max-width: 900px) {
             .hero-grid { grid-template-columns: 1fr; text-align: center; }
-            .hero-actions { justify-content: center; flex-wrap: wrap; }
+            .hero-actions { justify-content: center; }
             .lang-pills { justify-content: center; }
             .contact-wrapper { grid-template-columns: 1fr; padding: 2rem; }
             .projects-grid { grid-template-columns: 1fr; }
@@ -595,9 +617,7 @@
     <!-- NAVBAR -->
     <nav>
         <div class="container nav-content">
-            <div class="logo">
-                Anugrah K V<span style="color: var(--accent);"></span>
-            </div>
+            <div class="logo">Anugrah Kizhakke Veedu</div>
             
             <div class="nav-links" id="nav-menu">
                 <a href="#home" onclick="toggleMenu()">Home</a>
@@ -614,7 +634,7 @@
                     <i class="fas fa-moon"></i>
                 </button>
                 <a href="#contact" class="btn btn-primary desktop-contact">Contact</a>
-                <button class="mobile-toggle" onclick="toggleMenu()">
+                <button class="mobile-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
@@ -626,25 +646,26 @@
         <div class="container hero-grid">
             <div class="hero-text">
                 <div class="status-badge">
-                    <span class="status-dot"></span> Open to Opportunities
+                    <span class="status-dot"></span> Dubai, UAE • Available Immediately (Visit Visa)
                 </div>
                 <h1 class="hero-title">Hi, I'm <br><span class="gradient-text">Anugrah Kizhakke Veedu</span></h1>
                 
                 <p class="hero-subtitle">
-                    Cybersecurity professional with an MSc in Cyber Security and hands-on experience at the intersection of Threat Intelligence, Vulnerability Assessment (VAPT), and Security Operations. Experienced in mapping C2 infrastructure, conducting OSINT research, and triaging security alerts. Proficient in building Python/Django automation to streamline IOC enrichment, discover exposed secrets, and map external attack surfaces (EASM).
+                    MSc Cyber Security graduate working across SOC operations (L1), threat intelligence, and VAPT. Experienced with Wazuh/Snort homelabs, Suricata and ELK monitoring, web/API checks, and Python/Django automation for IOC enrichment, secret scanning, and EASM.
                 </p>
                 
                 <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="#projects" class="btn btn-primary">View 10 Projects</a>
+                    <a href="https://github.com/Anugrahkv" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fab fa-github"></i> GitHub Profile</a>
                     <a href="Anugrah%20Kizhakke%20Veedu.pdf" download="Anugrah Kizhakke Veedu.pdf" class="btn btn-outline"><i class="fas fa-download"></i> Download CV</a>
                 </div>
 
                 <div class="lang-pills">
-                    <span style="font-size: 0.85rem; color: var(--muted); margin-right: 10px; align-self: center; font-family: var(--font-main);">Languages:</span>
-                    <span class="lang-pill">English</span>
-                    <span class="lang-pill">Hindi</span>
-                    <span class="lang-pill">Malayalam</span>
-                    <span class="lang-pill">Tamil</span>
+                    <span style="font-size: 0.85rem; color: var(--muted); margin-right: 10px; align-self: center;">Languages:</span>
+                    <span class="lang-pill">English (Fluent)</span>
+                    <span class="lang-pill">Hindi (Fluent)</span>
+                    <span class="lang-pill">Malayalam (Native)</span>
+                    <span class="lang-pill">Tamil (Proficient)</span>
                 </div>
             </div>
             
@@ -662,53 +683,53 @@
             
             <div class="skills-grid">
                 <div class="skill-category">
-                    <h4><i class="fas fa-shield-alt"></i> Vulnerability Assessment & AppSec</h4>
+                    <h4><i class="fas fa-shield-alt"></i> VAPT & AppSec</h4>
                     <div class="tags">
-                        <span class="tag">Burp Suite</span> <span class="tag">Nuclei</span> 
-                        <span class="tag">Nessus</span> <span class="tag">MobSF (Mobile VAPT)</span> 
-                        <span class="tag">OWASP Top 10</span> <span class="tag">Web/API Security Testing</span>
-                        <span class="tag">Secure Coding</span> <span class="tag">Vulnerability Triage</span>
+                        <span class="tag">Burp Suite</span> <span class="tag">Nuclei</span>
+                        <span class="tag">Nessus</span> <span class="tag">MobSF</span>
+                        <span class="tag">OWASP Top 10</span> <span class="tag">Web/API Testing</span>
+                        <span class="tag">Enumeration</span> <span class="tag">Cloud Misconfigurations</span>
                     </div>
                 </div>
 
                 <div class="skill-category">
                     <h4><i class="fas fa-biohazard"></i> Malware Analysis & Threat Intel</h4>
                     <div class="tags">
-                        <span class="tag">Any.Run</span> <span class="tag">VirusTotal</span> 
-                        <span class="tag">AbuseIPDB</span> <span class="tag">IOC Extraction</span>
-                        <span class="tag">C2 Infrastructure Mapping</span> <span class="tag">Sandbox Analysis</span>
-                        <span class="tag">OSINT</span> <span class="tag">HUMINT concepts</span>
+                        <span class="tag">Any.Run Sandbox</span> <span class="tag">VirusTotal API v3</span>
+                        <span class="tag">AbuseIPDB</span> <span class="tag">Static & Dynamic Analysis</span>
+                        <span class="tag">IOC Enrichment</span> <span class="tag">OSINT</span>
+                        <span class="tag">EASM</span> <span class="tag">DRP</span>
                     </div>
                 </div>
 
                 <div class="skill-category">
-                    <h4><i class="fas fa-shield-halved"></i> SOC & Security Operations</h4>
+                    <h4><i class="fas fa-shield-halved"></i> SOC, SIEM & Governance</h4>
                     <div class="tags">
-                        <span class="tag">Security Monitoring</span> <span class="tag">Alert Triage</span>
-                        <span class="tag">Threat Hunting</span> <span class="tag">Attack Surface Management (ASM)</span>
-                        <span class="tag">Digital Risk Protection (DRP)</span> <span class="tag">Log Analysis</span>
-                        <span class="tag">MITRE ATT&CK</span>
+                        <span class="tag">Wazuh SIEM</span> <span class="tag">Splunk (SPL)</span>
+                        <span class="tag">ELK Stack</span> <span class="tag">KQL</span>
+                        <span class="tag">Alert Triage</span> <span class="tag">Threat Hunting</span>
+                        <span class="tag">Incident Response</span> <span class="tag">MITRE ATT&amp;CK</span>
+                        <span class="tag">NIST CSF</span> <span class="tag">UAE IA (NESA)</span> <span class="tag">Dubai ISR</span>
                     </div>
                 </div>
 
                 <div class="skill-category">
-                    <h4><i class="fas fa-sitemap"></i> SIEM, IDS/IPS & Network Security</h4>
+                    <h4><i class="fas fa-sitemap"></i> Network & Endpoint Defense</h4>
                     <div class="tags">
-                        <span class="tag">Wazuh</span> <span class="tag">ELK Stack</span> 
-                        <span class="tag">Splunk</span> <span class="tag">Suricata</span> 
-                        <span class="tag">Snort</span> <span class="tag">pfSense</span>
-                        <span class="tag">FortiGate</span> <span class="tag">Network Traffic Analysis</span>
+                        <span class="tag">Suricata IDS</span> <span class="tag">Snort IDS</span>
+                        <span class="tag">pfSense</span> <span class="tag">FortiGate</span>
+                        <span class="tag">Wireshark</span> <span class="tag">Sysmon</span>
+                        <span class="tag">Linux (Ubuntu)</span> <span class="tag">Windows</span>
                     </div>
                 </div>
 
                 <div class="skill-category">
-                    <h4><i class="fas fa-code"></i> Systems & Automation</h4>
+                    <h4><i class="fas fa-code"></i> Scripting & Automation</h4>
                     <div class="tags">
-                        <span class="tag">Python</span> <span class="tag">Django</span> 
-                        <span class="tag">REST APIs</span> <span class="tag">JSON Parsing</span>
-                        <span class="tag">Security Automation</span> <span class="tag">Triage Scripting</span>
-                        <span class="tag">Linux/Ubuntu Server</span> <span class="tag">Kali Linux</span>
-                        <span class="tag">Git</span>
+                        <span class="tag">Python</span> <span class="tag">Django</span>
+                        <span class="tag">Bash</span> <span class="tag">REST APIs</span>
+                        <span class="tag">JSON Parsing</span> <span class="tag">Concurrent Fuzzing</span>
+                        <span class="tag">SQL / SQLite</span> <span class="tag">Kali Linux</span> <span class="tag">Git</span>
                     </div>
                 </div>
             </div>
@@ -730,10 +751,9 @@
                         <div class="timeline-date">July 2022 - Mar 2023</div>
                     </div>
                     <ul class="bullet-list">
-                        <li>Supported application and infrastructure operations across internal evaluation systems and 3 client-facing hosting nodes, including monitoring, maintenance, security updates, and troubleshooting.</li>
-                        <li>Performed VAPT across web applications using OWASP Top 10 principles and Burp Suite to identify, triage, and prioritize common application vulnerabilities before deployment.</li>
-                        <li>Collaborated with development and infrastructure teams to deploy application updates and security patches across staging and production environments.</li>
-                        <li>Developed and maintained Python/Django components with emphasis on secure authentication, input validation, database security, and protection of sensitive data.</li>
+                        <li>Monitored log consistency, system patch levels, and operational security across internal Linux evaluation servers and 3 client-facing production hosting nodes.</li>
+                        <li>Conducted pre-deployment web application checks using OWASP Top 10 principles and Burp Suite to identify, triage, and prioritize vulnerabilities for remediation.</li>
+                        <li>Built Python/Django components enforcing authentication, secure session handling, input validation, and ORM controls to protect 1,000+ relational records.</li>
                     </ul>
                 </div>
             </div>
@@ -743,201 +763,264 @@
     <!-- CYBERSECURITY PROJECTS -->
     <section id="projects">
         <div class="container">
-            <h2 class="section-title"><span class="gradient-text">Cybersecurity Projects</span></h2>
+            <h2 class="section-title"><span class="gradient-text">Cybersecurity Projects (10)</span></h2>
             
             <div class="projects-grid">
                 
-<!-- PINNED 1: SOC Dashboard (SOAR / Tier 1 Automation) -->
+                <!-- 1: SOC Dashboard -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
                             <h3 class="project-title">SOC Automation & IOC Enrichment Dashboard</h3>
-                            <div class="project-meta">Independent Project • June 2026</div>
+                            <div class="project-meta">Defensive Tooling • June 2026</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/soc-automation-dashboard" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/soc-automation-dashboard" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
                         <span class="tag">Python</span> <span class="tag">Django</span>
-                        <span class="tag">VirusTotal API</span> <span class="tag">AbuseIPDB API</span>
+                        <span class="tag">VirusTotal API v3</span> <span class="tag">AbuseIPDB API</span>
                         <span class="tag">REST</span> <span class="tag">JSON</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Developed a Python/Django-based security dashboard to automate IOC enrichment and significantly cut down redundant manual steps in research and reporting.</li>
-                        <li>Integrated REST APIs to retrieve malware intelligence, IP reputation, and multi-source threat information, parsing JSON to automatically classify indicators for faster analyst triage.</li>
+                        <li>Built a Python/Django SOC dashboard automating IOC lookups across VirusTotal API v3 and AbuseIPDB to cut manual triage time and speed up escalation reporting.</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/soc-automation-dashboard" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- PINNED 2: Active SOC Home Lab (SIEM / Attack & Detect) -->
+                <!-- 2: Active SOC Home Lab -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
                             <h3 class="project-title">Active SOC Home Lab & Threat Hunting Environment</h3>
-                            <div class="project-meta">Independent Lab • July 2026</div>
+                            <div class="project-meta">Homelab • July 2026 - Present</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/SOC-lab" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/SOC-lab" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
                         <span class="tag">VirtualBox</span> <span class="tag">Wazuh SIEM</span>
-                        <span class="tag">Snort IDS</span> <span class="tag">Kali Linux</span> <span class="tag">Linux</span>
+                        <span class="tag">Snort IDS</span> <span class="tag">Kali Linux</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Built a segmented virtual SOC environment using VirtualBox with isolated NAT and Host-Only networks for controlled attack simulation and security monitoring.</li>
-                        <li>Deployed Wazuh as the central SIEM and integrated Snort IDS to collect, correlate, and investigate security events.</li>
+                        <li>Built a segmented VirtualBox SOC lab (isolated NAT and Host-Only networks) with Wazuh and host-based Snort.</li>
+                        <li>Simulated ICMP sweep, Nmap SYN scan, SSH brute force, and web directory brute force; documented detections mapped to MITRE ATT&amp;CK.</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/SOC-lab" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- PINNED 3: Malware Analysis (Investigation & MITRE ATT&CK) -->
+                <!-- 3: Malware Sandbox Analysis -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
-                            <h3 class="project-title">Advanced Malware Detonation & C2 Analysis</h3>
-                            <div class="project-meta">Independent Project • June 2026</div>
+                            <h3 class="project-title">Malware Sandbox Analysis (Any.Run)</h3>
+                            <div class="project-meta">Threat Intel & DFIR • June 2026</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/AdvancedMalwareAnalysis" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/AdvancedMalwareAnalysis" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
                         <span class="tag">Any.Run</span> <span class="tag">Suricata</span>
-                        <span class="tag">MITRE ATT&CK</span> <span class="tag">OSINT</span>
+                        <span class="tag">MITRE ATT&amp;CK</span> <span class="tag">IOCs</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Analyzed malicious macro-enabled documents in an isolated Any.Run sandbox, examining process execution, network activity, and behavioral indicators.</li>
-                        <li>Extracted Indicators of Compromise (IOCs), including suspicious IPs, domains, and leaked credentials, and successfully mapped Command-and-Control (C2) infrastructure using OSINT techniques.</li>
-                        <li>Correlated malware network activity with Suricata alerts and mapped observed attacker behaviors to relevant MITRE ATT&CK tactics and techniques.</li>
+                        <li>Detonated a macro-enabled Word document, reviewed process and network activity plus Suricata alerts, and recorded findings mapped to MITRE ATT&amp;CK.</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/AdvancedMalwareAnalysis" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- PINNED 4: IDS System (ELK Stack & Custom Detection Rules) -->
+                <!-- 4: IDS System -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
-                            <h3 class="project-title">Intrusion Detection & Threat Monitoring System</h3>
-                            <div class="project-meta">Master's Project - Teesside University • 2023 - 2024</div>
+                            <h3 class="project-title">Intrusion Detection & Threat Monitoring System (IDS)</h3>
+                            <div class="project-meta">Master's Project • Sep 2023 - Sep 2024</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/ids" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/ids" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
                         <span class="tag">Ubuntu Server</span> <span class="tag">pfSense</span>
                         <span class="tag">Suricata</span> <span class="tag">ELK Stack</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Designed and deployed a layered network security environment integrating pfSense firewall, Suricata IDS, and the ELK Stack for centralized security monitoring.</li>
-                        <li>Developed and tested 15+ custom Suricata detection rules for network threats and security events, improving visibility into suspicious traffic.</li>
+                        <li>Deployed a layered monitoring pipeline integrating pfSense, Suricata IDS, and the ELK Stack to inspect 10,000+ daily network streams.</li>
+                        <li>Authored, tuned, and validated 15+ custom Suricata detection rules, improving visibility and reducing false-positive alerts by 20%.</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/ids" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Project 5: AI Attack Surface Monitor -->
+                <!-- 5: AI Attack Surface Monitor -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
                             <h3 class="project-title">AI Attack Surface Monitor</h3>
-                            <div class="project-meta">AI Security Research • Oct 2026</div>
+                            <div class="project-meta">AI Security Tooling • October 2026</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/ai-surface-scanner" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/ai-surface-scanner" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
-                        <span class="tag">Python</span> <span class="tag">AI Security</span>
-                        <span class="tag">Vector DBs</span> <span class="tag">LLM Credentials</span>
+                        <span class="tag">Python</span> <span class="tag">Vector DBs</span>
+                        <span class="tag">LLM Credentials</span> <span class="tag">Regex</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Developed an automated Python scanner to detect shadow AI infrastructure, hunting for exposed Vector Databases (ChromaDB, Qdrant) and unsecured Agentic workflows (Flowise, Langflow).</li>
-                        <li>Implemented custom regex pattern matching to proactively identify and triage leaked LLM API credentials (OpenAI, Anthropic, HuggingFace) across external attack surfaces.</li>
+                        <li>Built an automated scanner to assess shadow AI exposure, identifying unsecured Vector DBs (ChromaDB, Qdrant) and exposed agentic workflows (Flowise, Langflow).</li>
+                        <li>Implemented regex-based detection to triage leaked LLM API credentials (OpenAI, Anthropic, Hugging Face).</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/ai-surface-scanner" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Project 6: Cloud & API VAPT Scanner -->
+                <!-- 6: Cloud & API Vulnerability Scanner -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
                             <h3 class="project-title">Cloud & API Vulnerability Scanner</h3>
-                            <div class="project-meta">VAPT Automation • Sep 2026</div>
+                            <div class="project-meta">VAPT Automation • September 2026</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/api-vapt-scanner" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/api-vapt-scanner" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
                         <span class="tag">Python</span> <span class="tag">API Security</span>
-                        <span class="tag">Cloud Misconfigurations</span> <span class="tag">Concurrent Fuzzing</span>
+                        <span class="tag">Concurrent Fuzzing</span> <span class="tag">Cloud</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Engineered a concurrent Python fuzzing tool to rapidly identify OWASP API vulnerabilities and cloud misconfigurations, including exposed environment variables, Git repositories, and AWS credentials.</li>
-                        <li>Simulated VAPT reconnaissance workflows to validate endpoint security, access controls, and WAF responses across external attack surfaces.</li>
+                        <li>Engineered a concurrent Python fuzzer to detect OWASP API issues, exposed <code>.env</code> files, public Git repos, cloud misconfigurations, and leaked AWS keys.</li>
+                        <li>Simulated VAPT reconnaissance workflows to validate endpoint exposure, access controls, and WAF responses.</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/api-vapt-scanner" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Project 7: Digital Risk Protection -->
+                <!-- 7: DRP Automation -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
                             <h3 class="project-title">Digital Risk Protection (DRP) Automation</h3>
-                            <div class="project-meta">Threat Intel Automation • Sep 2026</div>
+                            <div class="project-meta">Secret Detection • September 2026</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/github-secret-scanner" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/github-secret-scanner" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
                         <span class="tag">Python</span> <span class="tag">GitHub REST API</span>
-                        <span class="tag">JSON</span> <span class="tag">OSINT</span>
-                        <span class="tag">Threat Intelligence</span>
+                        <span class="tag">OSINT</span> <span class="tag">JSON</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Developed a Python-based GitHub secret scanner utilizing the GitHub REST API to proactively detect exposed AWS credentials (AKIA) and private RSA keys across public repositories.</li>
-                        <li>Demonstrated automated threat intelligence gathering and OSINT capabilities, mimicking enterprise credential leak detection.</li>
+                        <li>Built a GitHub secret-detection script using the GitHub REST API to flag exposed credentials and high-risk repository leaks.</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/github-secret-scanner" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Project 8: External Attack Surface Management -->
+                <!-- 8: EASM Tool -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
-                            <h3 class="project-title">External Attack Surface Management (EASM)</h3>
-                            <div class="project-meta">Infrastructure Mapping • Aug 2026</div>
+                            <h3 class="project-title">External Attack Surface Management (EASM) Tool</h3>
+                            <div class="project-meta">Reconnaissance • August 2026</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/easm-subdomain-mapper" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/easm-subdomain-mapper" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
                         <span class="tag">Python</span> <span class="tag">HackerTarget API</span>
-                        <span class="tag">Concurrent Threads</span> <span class="tag">HTTP Probing</span>
+                        <span class="tag">HTTP Probing</span> <span class="tag">Threads</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Engineered an automated Python reconnaissance tool integrating with OSINT APIs and concurrent HTTP probing to enumerate, map, and validate live subdomains and forgotten cloud assets.</li>
-                        <li>Streamlined infrastructure hunting workflows to identify potential attack vectors, including dangling DNS records and exposed administrative portals.</li>
+                        <li>Combined OSINT APIs with concurrent HTTP probing to enumerate and verify live subdomains and forgotten cloud assets.</li>
+                        <li>Flagged dangling DNS records and reachable administrative portals.</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/easm-subdomain-mapper" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Project 9: Dark Web & HUMINT Monitor -->
+                <!-- 9: Dark Web / Ransomware Leak Monitor -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
-                            <h3 class="project-title">Dark Web & Threat Actor Monitor</h3>
-                            <div class="project-meta">Threat Intel (HUMINT) • Nov 2026</div>
+                            <h3 class="project-title">Ransomware Leak-Feed & Threat Actor Monitor</h3>
+                            <div class="project-meta">Threat Intel • November 2026</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/dark-web-monitor" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/dark-web-monitor" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
-                        <span class="tag">Python</span> <span class="tag">Dark Web OSINT</span>
-                        <span class="tag">HUMINT</span> <span class="tag">JSON Parsing</span>
+                        <span class="tag">Python</span> <span class="tag">OSINT Feeds</span>
+                        <span class="tag">JSON Parsing</span> <span class="tag">Monitoring</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Engineered a Python-based Threat Intelligence monitor that continuously parses aggregated OSINT feeds from Tor network ransomware leak sites (e.g., LockBit, Play, RagnarLocker).</li>
-                        <li>Automated target-specific keyword hunting to provide early warning data breach alerts and tracked current Threat Actor activity (HUMINT) to map the evolving threat landscape.</li>
+                        <li>Built a Python monitoring script to parse aggregated ransomware leak-feed intelligence and support keyword-based breach tracking.</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/dark-web-monitor" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
-                <!-- Project 10: TrippyGo -->
+                <!-- 10: TrippyGo -->
                 <div class="project-card">
                     <div class="project-header">
                         <div>
-                            <h3 class="project-title">TrippyGo – Secure Full-Stack Web Application</h3>
-                            <div class="project-meta">Bachelor's Project - Kannur University • 2023</div>
+                            <h3 class="project-title">TrippyGo – Secure Web Application</h3>
+                            <div class="project-meta">Bachelor's Project • 2023</div>
                         </div>
-                        <a href="https://github.com/Anugrahkv/trippygo" target="_blank" title="View Code" style="color: var(--muted);"><i class="fab fa-github fa-lg"></i></a>
+                        <a href="https://github.com/Anugrahkv/trippygo" target="_blank" rel="noopener noreferrer" class="repo-icon-link" title="Open GitHub Repository">
+                            <i class="fab fa-github fa-lg"></i>
+                        </a>
                     </div>
                     <div class="tags">
                         <span class="tag">Python</span> <span class="tag">Django</span>
-                        <span class="tag">HTML</span> <span class="tag">CSS</span> <span class="tag">SQLite</span>
+                        <span class="tag">SQLite</span> <span class="tag">Session Security</span>
                     </div>
                     <ul class="bullet-list" style="flex-grow: 1;">
-                        <li>Developed a scalable travel management application from scratch, prioritizing modern data protection standards to safely process 500+ simulated user query interactions.</li>
-                        <li>Implemented robust authentication workflows, cryptographic session management, and strict form validation to systematically eliminate 100% of SQL Injection (SQLi) and Cross-Site Scripting (XSS) vulnerabilities.</li>
+                        <li>Developed a Django application applying authentication, secure session handling, input validation, and ORM controls.</li>
                     </ul>
+                    <div class="project-footer">
+                        <a href="https://github.com/Anugrahkv/trippygo" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            Repository <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
 
             </div>
@@ -968,7 +1051,7 @@
 
                 <div class="cert-card">
                     <div>
-                        <h4 style="margin-bottom: 0.2rem; font-size: 1rem;">Elastic Ecosystem & Tech Essentials</h4>
+                        <h4 style="margin-bottom: 0.2rem; font-size: 1rem;">Elastic Ecosystem & Technical Essentials</h4>
                         <span style="font-size: 0.8rem; color: var(--muted);">Elastic • ID: LP1357 • June 2026</span>
                     </div>
                     <i class="fas fa-database" style="color: var(--accent); font-size: 1.5rem;"></i>
@@ -991,11 +1074,10 @@
                 </div>
 
                 <div class="cert-card" style="border-color: rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.05); flex-direction: column; align-items: flex-start;">
-                    <h4 style="margin-bottom: 0.5rem; font-size: 1rem;"><i class="fas fa-spinner fa-spin" style="font-size: 0.9rem; margin-right: 5px;"></i> Currently Enrolled Training</h4>
-                    <p style="font-size: 0.85rem; color: var(--muted);">Red Team Hacker Academy, Calicut</p>
+                    <h4 style="margin-bottom: 0.5rem; font-size: 1rem;"><i class="fas fa-spinner fa-spin" style="font-size: 0.9rem; margin-right: 5px;"></i> Training & Lab Study</h4>
+                    <p style="font-size: 0.85rem; color: var(--muted);">Red Team Hacker Academy, Calicut &bull; INE eJPT / eSOC</p>
                     <ul style="font-size: 0.8rem; margin-top: 0.5rem; color: var(--text);">
-                        <li>• Certified Ethical Hacker (CEH) - Expected Dec 2026</li>
-                        <li>• Certified IT Infrastructure & Cyber SOC Analyst (CICSA) - Expected Dec 2026</li>
+                        <li>• CEH &amp; CICSA (Expected Dec 2026)</li>
                     </ul>
                 </div>
             </div>
@@ -1037,7 +1119,7 @@
             <div class="contact-wrapper">
                 <div class="contact-info">
                     <h3>Let's build something <span class="gradient-text">secure</span> together.</h3>
-                    <p>I'm always open to discussing SOC operations, threat intelligence, and defensive architecture. Feel free to reach out through any platform below.</p>
+                    <p>Open to SOC Analyst (L1), Blue Team, and Junior VAPT roles in Dubai, UAE with immediate availability.</p>
                     
                     <div class="contact-item">
                         <div class="contact-icon"><i class="fas fa-envelope"></i></div>
@@ -1050,8 +1132,8 @@
                     <div class="contact-item">
                         <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
                         <div>
-                            <span style="display: block; font-size: 0.8rem; color: var(--muted);">WhatsApp / Phone</span>
-                            <a href="https://wa.me/918547743622" target="_blank" style="font-weight: 500;">+91 8547743622</a>
+                            <span style="display: block; font-size: 0.8rem; color: var(--muted);">UAE Phone / WhatsApp</span>
+                            <a href="https://wa.me/971562537771" target="_blank" rel="noopener noreferrer" style="font-weight: 500;">+971 56 253 7771</a>
                         </div>
                     </div>
 
@@ -1059,13 +1141,13 @@
                         <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
                             <span style="display: block; font-size: 0.8rem; color: var(--muted);">Location</span>
-                            <span style="font-weight: 500;">Kannur, Kerala, India</span>
+                            <span style="font-weight: 500;">Dubai, UAE</span>
                         </div>
                     </div>
                     
                     <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-                        <a href="https://www.linkedin.com/in/anugrah-kizhakke-veedu" target="_blank" class="contact-icon"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/Anugrahkv" target="_blank" class="contact-icon"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/Anugrahkv" target="_blank" rel="noopener noreferrer" class="contact-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/Anugrahkv" target="_blank" rel="noopener noreferrer" class="contact-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
                     </div>
                 </div>
 
@@ -1090,14 +1172,10 @@
         © 2026 Anugrah Kizhakke Veedu. DETECT • ANALYZE • RESPOND.
     </footer>
 
-    <!-- JS FOR THEME TOGGLE -->
     <script>
-        // Mobile Menu Toggle
         function toggleMenu() {
             const navMenu = document.getElementById('nav-menu');
             navMenu.classList.toggle('active');
-            
-            // Change icon from bars to X
             const toggleIcon = document.querySelector('.mobile-toggle i');
             if (navMenu.classList.contains('active')) {
                 toggleIcon.classList.remove('fa-bars');
@@ -1111,7 +1189,6 @@
         const body = document.body;
         const themeBtn = document.getElementById('theme-toggle-btn');
 
-        // Check local storage for theme preference
         if (localStorage.getItem('theme') === 'light') {
             body.setAttribute('data-theme', 'light');
             themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
